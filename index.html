@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التجارة الإلكترونية</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.8;
+      margin: 0;
+      padding: 24px;
+      transition: background-color 0.35s ease;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .welcome-banner {
+      background-color: #eef4ff;
+      border-right: 4px solid #0f52ba;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-weight: bold;
+      color: #0f3b82;
+    }
+    h1, h2 {
+      color: #0f172a;
+      margin-top: 0;
+    }
+    h2 {
+      margin-top: 24px;
+      font-size: 1.25rem;
+    }
+    ul {
+      padding-right: 20px;
+    }
+    li {
+      margin-bottom: 12px;
+      background: #fafafa;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background-color: #0f52ba;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button.secondary {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+    .source-box {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+    }
+    a {
+      color: #0f52ba;
+      word-break: break-all;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div id="welcomeMsg" class="welcome-banner"></div>
+
+    <h1>التجارة الإلكترونية (E-Commerce)</h1>
+    <p>
+      التجارة الإلكترونية (E-Commerce) هي عملية بيع وشراء المنتجات والخدمات وتبادل الأموال والبيانات عبر شبكة الإنترنت، مما يتيح للأفراد والشركات الوصول إلى الأسواق المحلية والعالمية على مدار الساعة دون الحاجة إلى متجر فعلي.
+    </p>
+
+    <h2>أبرز أنواع التجارة الإلكترونية</h2>
+    <ul>
+      <li>
+        <strong>من شركة إلى مستهلك (B2C):</strong> بيع الشركات منتجاتها مباشرة للأفراد، مثل التسوق عبر أمازون مصر أو نون.
+      </li>
+      <li>
+        <strong>من شركة إلى شركة (B2B):</strong> المعاملات التجارية التي تتم بين شركتين، مثل بيع المصانع لتجار الجملة أو تقديم خدمات برمجية للشركات.
+      </li>
+      <li>
+        <strong>من مستهلك إلى مستهلك (C2C):</strong> بيع الأفراد منتجاتهم لبعضهم البعض عبر منصات وسيطة، مثل مواقع الإعلانات المبوبة.
+      </li>
+    </ul>
+
+    <div class="controls">
+      <button id="bgBtn" type="button">تغيير لون الخلفية</button>
+      <button id="resetBtn" class="secondary" type="button">اللون الافتراضي</button>
+    </div>
+
+    <div class="source-box">
+      <h2>الرابط المرفق</h2>
+      <p>
+        <a href="https://eta.gov.eg/ar/ecomSDK" target="_blank" rel="noopener noreferrer">
+          منظومة التجارة الإلكترونية - مصلحة الضرائب المصرية
+        </a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const welcomeEl = document.getElementById("welcomeMsg");
+    welcomeEl.textContent = "أهلاً بك في صفحة التجارة الإلكترونية! تصفح الأنواع والرابط الرسمي بالأسفل.";
+
+    const colors = ["#f4f6f9", "#e6f4ea", "#fef7e0", "#ede9fe", "#e0f2fe"];
+    let colorIndex = 0;
+
+    document.getElementById("bgBtn").addEventListener("click", function () {
+      colorIndex = (colorIndex + 1) % colors.length;
+      document.body.style.backgroundColor = colors[colorIndex];
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      colorIndex = 0;
+      document.body.style.backgroundColor = colors[0];
+    });
+  </script>
+</body>
+</html>
